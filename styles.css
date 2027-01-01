@@ -493,3 +493,54 @@ body.gift-page>.gift-stage .gift-bottom{position:absolute!important;z-index:3!im
 .rsvp-form .pill-btn{align-self:center;margin-top:12px}
 .rsvp-note{text-align:center;font-size:9px;line-height:1.6;color:var(--muted);margin:4px 0 0}
 @media(max-width:600px){.rsvp-section{margin:34px 0 8px;padding:24px 18px}.rsvp-section h2{font-size:36px}}
+
+
+/* RSVP layout refinement: readable, centered and mobile-friendly */
+.finale-page .rsvp-section{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:min(92%,560px)!important;
+  max-width:560px!important;
+  margin:42px auto 24px!important;
+  padding:30px clamp(18px,4vw,34px)!important;
+  background:rgba(255,250,247,.94)!important;
+  border:1px solid #eadbd6!important;
+  border-radius:12px!important;
+  box-shadow:0 14px 38px rgba(73,56,60,.12)!important;
+  text-align:left!important;
+}
+.finale-page .rsvp-section>.eyebrow{display:block!important;text-align:center!important}
+.finale-page .rsvp-section h2{font-size:clamp(32px,5vw,46px)!important;text-align:center!important;margin:12px 0!important}
+.finale-page .rsvp-intro{font-size:12px!important;line-height:1.8!important;text-align:center!important;margin:0 auto 24px!important;max-width:420px!important}
+.finale-page .rsvp-form{
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  gap:9px!important;
+  width:100%!important;
+}
+.finale-page .rsvp-form label{display:block!important;font-size:11px!important;font-weight:600!important;margin:10px 0 0!important;color:#80535a!important}
+.finale-page .rsvp-form input,
+.finale-page .rsvp-form select,
+.finale-page .rsvp-form textarea{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  min-height:44px!important;
+  padding:12px 13px!important;
+  border:1px solid #dfc9c5!important;
+  border-radius:7px!important;
+  background:#fff!important;
+  color:#49383c!important;
+  font:14px "DM Sans",Arial,sans-serif!important;
+}
+.finale-page .rsvp-form textarea{min-height:120px!important;resize:vertical!important;line-height:1.6!important}
+.finale-page .rsvp-form .pill-btn{align-self:center!important;min-height:46px!important;padding:14px 24px!important;margin:16px 0 0!important}
+.finale-page .rsvp-note{font-size:10px!important;line-height:1.6!important;text-align:center!important;margin:8px 0 0!important}
+@media(max-width:600px){
+ .finale-page .rsvp-section{width:calc(100% - 28px)!important;margin:30px auto 20px!important;padding:24px 17px!important}
+ .finale-page .rsvp-section h2{font-size:34px!important}
+ .finale-page .rsvp-form input,.finale-page .rsvp-form select,.finale-page .rsvp-form textarea{font-size:16px!important}
+ .finale-page .rsvp-form .pill-btn{width:100%!important}
+}
