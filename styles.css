@@ -164,3 +164,42 @@ body.reference-opening::before{content:"";position:fixed;inset:0;z-index:-1;back
  .reference-cover p{font-size:10px}
 }
 @media(prefers-reduced-motion:reduce){.reference-continue{transition:none}}
+
+/* Correct portrait image and match the supplied opening reference */
+body.reference-opening{background:#f8e8e9}
+.reference-cover{
+ width:min(88vw,calc(93svh * 1.09));
+ height:auto;
+ aspect-ratio:1.09 / 1;
+ min-height:0;
+ max-height:93svh;
+ background-image:linear-gradient(115deg,rgba(91,28,53,.84),rgba(111,39,65,.77)),url("assets/photos/sandu-portrait.jpeg");
+ background-size:cover;
+ background-position:center 36%;
+ box-shadow:0 14px 38px rgba(89,43,57,.12);
+}
+.reference-cover-content{left:9%;top:11.5%;width:78%}
+.reference-star{font-size:42px;margin-bottom:66px}
+.reference-kicker{margin-bottom:48px}
+.reference-cover h1{font-size:clamp(44px,7.2vw,78px);line-height:1.08;letter-spacing:-1.8px;margin-bottom:48px}
+.reference-cover p{max-width:700px;font-size:clamp(11px,1vw,14px);line-height:2;color:#fff5f4}
+.reference-continue{margin-top:24px;color:#ffe5e9}
+.reference-corner{bottom:25px}
+@media(max-width:700px){
+ body.reference-opening{padding:10px 0;min-height:100svh}
+ .reference-cover{width:calc(100vw - 20px);height:calc(100svh - 20px);aspect-ratio:auto;max-height:none;min-height:0;background-position:center 34%}
+ .reference-cover-content{left:8%;top:9%;width:84%}
+ .reference-star{font-size:34px;margin-bottom:clamp(38px,8vh,65px)}
+ .reference-kicker{font-size:8px;margin-bottom:clamp(25px,5vh,42px)}
+ .reference-cover h1{font-size:clamp(37px,10.5vw,58px);line-height:1.12;margin-bottom:clamp(24px,5vh,42px)}
+ .reference-cover p{font-size:11px;line-height:1.9;max-width:95%}
+ .reference-continue{margin-top:22px}
+ .reference-corner{bottom:17px;right:8%}
+}
+@media(max-width:380px){
+ .reference-cover-content{top:8%}
+ .reference-star{margin-bottom:30px}
+ .reference-kicker{margin-bottom:22px}
+ .reference-cover h1{font-size:36px;margin-bottom:20px}
+ .reference-cover p{font-size:10px}
+}
