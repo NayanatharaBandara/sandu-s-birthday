@@ -1,19 +1,23 @@
-# Sandu's Birthday Website
+# Sandu's Birthday — a multi-page birthday experience
 
-A small, elegant, responsive birthday experience for January 4.
+A static HTML/CSS/JavaScript website designed for Netlify. No authentication, backend, database, build command, or environment variables are needed.
+
+## Pages
+- `index.html`: opening gift box and entry surprise
+- `wishes.html`: birthday wishes
+- `memories.html`: photo-memory gallery placeholders
+- `love.html`: personal sibling letter
+- `family.html`: family appreciation
+- `worth.html`: affirmations and her worth
+- `finale.html`: final birthday celebration and confetti
 
 ## Run locally
-This is a static website. Open `index.html` in a browser, or use VS Code Live Server.
+Open `index.html` in a browser, or use VS Code Live Server.
 
-## Add photos later
-Place your images in `assets/images/` and update the image paths in `script.js` (the `photoGallery` array and `memoryCards` array). No backend, database, login, or API keys are required.
+## Deploy with Netlify
+Import this GitHub repository in Netlify. Set the publish directory to the repository root. Leave build command empty. Every page is a normal HTML file.
 
-## Pages / scenes
-1. Welcome — a soft birthday opening with a reveal button.
-2. A little letter — a personal birthday message.
-3. Our memories — photo gallery with lightbox.
-4. Birthday wishes — interactive wish cards.
-5. The celebration — confetti and a final greeting.
+## Add photos
+Create `assets/images/` and add the chosen photographs. Replace the photo placeholder blocks in `memories.html` and `family.html` with image elements using paths such as `assets/images/sandu-01.jpg`.
 
-## Deployment
-Works on GitHub Pages, Netlify, or any static host.
+Personalize the bracketed sibling relationship in `love.html` before publishing.
