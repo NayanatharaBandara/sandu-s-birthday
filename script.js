@@ -1,86 +1,96 @@
 document.addEventListener("DOMContentLoaded", () => {
-  // Shared music control: playback starts only after the visitor taps Play,
-  // because browsers block sound autoplay without a user gesture.
   const audio = document.getElementById("site-audio");
   const musicButton = document.getElementById("site-music-toggle");
 
-  const setMusicPreference = (enabled) => {
-    try { sessionStorage.setItem("sanduMusicOn", enabled ? "yes" : "no"); } catch (_) {}
-  };
-  const getMusicPreference = () => {
-    try { return sessionStorage.getItem("sanduMusicOn") === "yes"; } catch (_) { return false; }
-  };
-  const renderMusicButton = () => {
-    if (!musicButton || !audio) return;
-    const playing = !audio.paused && !audio.ended;
-    musicButton.classList.toggle("is-playing", playing);
-    const label = musicButton.querySelector("span");
-    if (label) label.textContent = playing ? "Music on · Pause" : "Play music";
+  const read = (key) => { try { return sessionStorage.getItem(key); } catch (_) { return null; } };
+  const write = (key, value) => { try { sessionStorage.setItem(key, value); } catch (_) {} };
+  const setLabel = (message, playing) => {
+    if (!musicButton) return;
+    const span = musicButton.querySelector("span");
+    if (span) span.textContent = message;
+    musicButton.classList.toggle("is-playing", !!playing);
     musicButton.setAttribute("aria-pressed", playing ? "true" : "false");
+  };
+  const refreshMusic = () => {
+    if (!audio) return;
+    setLabel(audio.paused ? "Play music" : "Music on · Pause", !audio.paused);
   };
 
   if (audio) {
     audio.volume = 0.58;
     audio.loop = true;
-    audio.addEventListener("play", renderMusicButton);
-    audio.addEventListener("pause", renderMusicButton);
-    audio.addEventListener("ended", renderMusicButton);
-    // Try to continue between pages if the visitor already enabled music.
-    // If the browser blocks this, the visible Play button remains available.
-    if (getMusicPreference()) {
-      audio.play().then(renderMusicButton).catch(renderMusicButton);
+    audio.preload = "auto";
+    audio.addEventListener("play", refreshMusic);
+    audio.addEventListener("pause", refreshMusic);
+    audio.addEventListener("error", () => setLabel("Music file unavailable", false));
+
+    const savedTime = Number(read("sanduMusicTime") || 0);
+    if (savedTime > 0 && Number.isFinite(savedTime)) {
+      audio.addEventListener("loadedmetadata", () => {
+        try { audio.currentTime = Math.min(savedTime, Math.max(0, audio.duration - 1)); } catch (_) {}
+      }, { once: true });
+    }
+
+    if (read("sanduMusicOn") === "yes") {
+      audio.play().then(refreshMusic).catch(() => setLabel("Tap Play to continue", false));
     }
   }
 
   if (musicButton && audio) {
     musicButton.addEventListener("click", async () => {
-      if (audio.paused) {
-        try {
-          await audio.play();
-          setMusicPreference(true);
-        } catch (error) {
-          setMusicPreference(false);
-          const label = musicButton.querySelector("span");
-          if (label) label.textContent = "Tap to play again";
-        }
-      } else {
+      if (!audio.paused) {
         audio.pause();
-        setMusicPreference(false);
+        write("sanduMusicOn", "no");
+        write("sanduMusicTime", String(audio.currentTime || 0));
+        refreshMusic();
+        return;
       }
-      renderMusicButton();
+      try {
+        // First Play starts the song at the beginning; later pages resume it.
+        if (read("sanduMusicOn") !== "yes" && !read("sanduMusicTime")) audio.currentTime = 0;
+        await audio.play();
+        write("sanduMusicOn", "yes");
+        refreshMusic();
+      } catch (error) {
+        setLabel("Tap to retry music", false);
+      }
     });
-    renderMusicButton();
+    refreshMusic();
   }
+
+  // Preserve the song position when moving between the separate HTML pages.
+  window.addEventListener("pagehide", () => {
+    if (audio && read("sanduMusicOn") === "yes") write("sanduMusicTime", String(audio.currentTime || 0));
+  });
 
   // Opening gift
   const gift = document.getElementById("open-gift");
   const overlay = document.getElementById("gift-overlay");
   if (gift && overlay) {
     gift.addEventListener("click", () => {
-      if (audio && audio.paused) {
+      if (audio && audio.paused && read("sanduMusicOn") !== "yes") {
+        audio.currentTime = 0;
         audio.play().then(() => {
-          setMusicPreference(true);
-          renderMusicButton();
-        }).catch(renderMusicButton);
+          write("sanduMusicOn", "yes");
+          refreshMusic();
+        }).catch(() => setLabel("Tap Play to start music", false));
       }
       gift.classList.add("opened");
       window.setTimeout(() => overlay.classList.add("show"), 380);
     });
   }
 
-  // Expandable birthday wishes
   document.querySelectorAll(".wish-tile").forEach((tile) => {
     tile.addEventListener("click", () => tile.classList.toggle("expanded"));
   });
 
-  // Birthday cake candles
+  // Blow out the cake candles
   const blowButton = document.getElementById("blow-candles");
   const cake = document.getElementById("birthday-cake");
   const cakeMessage = document.getElementById("cake-message");
   const cakeHint = document.getElementById("cake-hint");
   if (blowButton && cake) {
     blowButton.addEventListener("click", () => {
-      if (cake.classList.contains("blown")) return;
       cake.classList.add("blown");
       if (cakeMessage) cakeMessage.textContent = "Your wish is on its way... ♡";
       if (cakeHint) cakeHint.textContent = "May every little dream come true, Sandu.";
@@ -89,7 +99,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Confetti celebration
+  // Confetti
   const celebrate = document.getElementById("celebrate");
   if (celebrate) {
     celebrate.addEventListener("click", () => {
@@ -107,7 +117,6 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
-  // Rotating photo backgrounds
   const photoFiles = [
     "assets/photos/appachchis-family.jpeg", "assets/photos/sandu-portrait.jpeg",
     "assets/photos/memory-collage.jpeg", "assets/photos/family-moment.jpeg",
@@ -122,17 +131,11 @@ document.addEventListener("DOMContentLoaded", () => {
   ];
   if (document.body.classList.contains("photo-bg-page")) {
     let bgIndex = 0;
-    const setBackground = () => {
-      document.body.style.setProperty("--page-photo-bg", 'url("' + photoFiles[bgIndex] + '")');
-    };
+    const setBackground = () => document.body.style.setProperty("--page-photo-bg", 'url("' + photoFiles[bgIndex] + '")');
     setBackground();
-    window.setInterval(() => {
-      bgIndex = (bgIndex + 1) % photoFiles.length;
-      setBackground();
-    }, 3600);
+    window.setInterval(() => { bgIndex = (bgIndex + 1) % photoFiles.length; setBackground(); }, 3600);
   }
 
-  // Memories carousel
   const slides = [...document.querySelectorAll(".memory-slide")];
   const dots = [...document.querySelectorAll(".carousel-dot")];
   const counter = document.getElementById("photo-counter");
@@ -145,10 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
       dots.forEach((dot, i) => dot.classList.toggle("active", i === active));
       if (counter) counter.textContent = String(active + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
     };
-    const restart = () => {
-      window.clearInterval(timer);
-      timer = window.setInterval(() => show(active + 1), 2400);
-    };
+    const restart = () => { window.clearInterval(timer); timer = window.setInterval(() => show(active + 1), 2400); };
     document.getElementById("photo-prev")?.addEventListener("click", () => { show(active - 1); restart(); });
     document.getElementById("photo-next")?.addEventListener("click", () => { show(active + 1); restart(); });
     dots.forEach((dot) => dot.addEventListener("click", () => { show(Number(dot.dataset.go)); restart(); }));
