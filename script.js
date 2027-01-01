@@ -122,7 +122,7 @@
         const thought = document.getElementById("rsvp-thought").value.trim();
         if (!recipient || !name || !thought) return;
         const isSandu = recipient === "sandu";
-        const number = isSandu ? "94705370260" : "94716962409";
+        const number = isSandu ? "94716962409" : "94705370260";
         const heading = isSandu ? "Birthday message for Sandu ♡" : "A message for the website creator";
         const message = heading + "\nFrom: " + name + "\n\n" + thought;
         window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
