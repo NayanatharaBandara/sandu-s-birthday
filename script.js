@@ -117,15 +117,15 @@
       rsvpForm.dataset.bound = "yes";
       rsvpForm.addEventListener("submit", event => {
         event.preventDefault();
+        const recipient = document.getElementById("rsvp-recipient").value;
         const name = document.getElementById("rsvp-name").value.trim();
-        const attendance = document.getElementById("rsvp-attendance").value;
         const thought = document.getElementById("rsvp-thought").value.trim();
-        if (!name || !attendance || !thought) return;
-        const message = "Birthday RSVP for Sandu ♡%0A" +
-          "Name: " + name + "%0A" +
-          "Attendance: " + attendance + "%0A" +
-          "Message: " + thought;
-        window.open("https://wa.me/94705370260?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+        if (!recipient || !name || !thought) return;
+        const isSandu = recipient === "sandu";
+        const number = isSandu ? "94705370260" : "94716962409";
+        const heading = isSandu ? "Birthday message for Sandu ♡" : "A message for the website creator";
+        const message = heading + "\nFrom: " + name + "\n\n" + thought;
+        window.open("https://wa.me/" + number + "?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
       });
     }
 
