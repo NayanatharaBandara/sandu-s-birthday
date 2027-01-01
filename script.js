@@ -112,6 +112,23 @@
       });
     }
 
+    const rsvpForm = document.getElementById("rsvp-form");
+    if (rsvpForm && !rsvpForm.dataset.bound) {
+      rsvpForm.dataset.bound = "yes";
+      rsvpForm.addEventListener("submit", event => {
+        event.preventDefault();
+        const name = document.getElementById("rsvp-name").value.trim();
+        const attendance = document.getElementById("rsvp-attendance").value;
+        const thought = document.getElementById("rsvp-thought").value.trim();
+        if (!name || !attendance || !thought) return;
+        const message = "Birthday RSVP for Sandu ♡%0A" +
+          "Name: " + name + "%0A" +
+          "Attendance: " + attendance + "%0A" +
+          "Message: " + thought;
+        window.open("https://wa.me/94705370260?text=" + encodeURIComponent(message), "_blank", "noopener,noreferrer");
+      });
+    }
+
     const photos = ["assets/photos/appachchis-family.jpeg","assets/photos/sandu-portrait.jpeg","assets/photos/memory-collage.jpeg","assets/photos/family-moment.jpeg","assets/photos/family-portrait.jpeg","assets/photos/memory-01.jpeg","assets/photos/memory-02.jpeg","assets/photos/memory-03.jpeg","assets/photos/memory-04.jpeg","assets/photos/memory-05.jpeg","assets/photos/memory-06.jpeg","assets/photos/memory-07.jpeg","assets/photos/memory-08.jpeg","assets/photos/sandu-photogenic.jpeg","assets/photos/sandu-sister-01.jpeg","assets/photos/sandu-sister-02.jpeg","assets/photos/sandu-sister-03.jpeg","assets/photos/sandu-sister-04.jpeg","assets/photos/together.jpeg"];
     if (document.body.classList.contains("photo-bg-page")) {
       let index = 0;
