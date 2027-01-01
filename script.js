@@ -23,6 +23,26 @@
       if (label) label.textContent = "Music unavailable";
     });
   }
+  if (audio) {
+    // Try audible autoplay immediately on the opening page.
+    audio.play().then(() => {
+      write("sanduMusicOn", "yes");
+      refreshMusic();
+    }).catch(() => {
+      // Browsers that block autoplay start the song on the visitor's first gesture.
+      const startAfterGesture = () => {
+        if (!audio.paused) return;
+        audio.play().then(() => {
+          write("sanduMusicOn", "yes");
+          refreshMusic();
+        }).catch(() => {});
+      };
+      ["pointerdown", "touchstart", "keydown"].forEach(type => {
+        document.addEventListener(type, startAfterGesture, { once: true, passive: true });
+      });
+    });
+  }
+
   if (musicButton && audio) {
     musicButton.addEventListener("click", async () => {
       if (!audio.paused) {
