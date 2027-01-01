@@ -478,3 +478,18 @@ body.gift-page>.gift-stage .gift-bottom{position:absolute!important;z-index:3!im
 .site-music-toggle.is-playing{background:#783149;color:#fff5f6;border-color:#783149}
 .site-music-toggle span{font-size:10px}
 @media(max-width:600px){.site-music-toggle{right:10px;bottom:10px;padding:9px 12px}.site-music-toggle span{font-size:9px}}
+
+
+/* Birthday RSVP and message form */
+.rsvp-section{width:min(100%,560px);margin:48px auto 12px;padding:30px 28px;background:rgba(255,250,247,.88);border:1px solid #eadbd6;box-shadow:0 12px 35px rgba(92,39,58,.08);text-align:left;position:relative;z-index:2}
+.rsvp-section h2{font:500 clamp(34px,5vw,48px)/1.1 var(--serif);color:var(--deep);text-align:center;margin:12px 0}
+.rsvp-section h2 em{color:#c18489}
+.rsvp-intro{text-align:center;font-size:11px;line-height:1.9;color:var(--muted);max-width:410px;margin:0 auto 22px}
+.rsvp-form{display:flex;flex-direction:column;gap:9px}
+.rsvp-form label{font-size:10px;letter-spacing:.4px;color:var(--deep);margin-top:7px}
+.rsvp-form input,.rsvp-form select,.rsvp-form textarea{width:100%;border:1px solid #e3cfc9;border-radius:3px;background:#fffdfb;color:var(--ink);font:12px var(--sans);padding:12px 13px;outline:none}
+.rsvp-form input:focus,.rsvp-form select:focus,.rsvp-form textarea:focus{border-color:#bd8588;box-shadow:0 0 0 2px rgba(189,133,136,.12)}
+.rsvp-form textarea{resize:vertical;min-height:100px}
+.rsvp-form .pill-btn{align-self:center;margin-top:12px}
+.rsvp-note{text-align:center;font-size:9px;line-height:1.6;color:var(--muted);margin:4px 0 0}
+@media(max-width:600px){.rsvp-section{margin:34px 0 8px;padding:24px 18px}.rsvp-section h2{font-size:36px}}
