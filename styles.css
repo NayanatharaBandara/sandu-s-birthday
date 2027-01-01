@@ -396,3 +396,28 @@ body.gift-page>.site-nav{position:relative!important;z-index:4!important;backgro
  body.gift-page>.gift-stage .gift-bottom{left:15px!important;right:15px!important;bottom:14px!important;justify-content:center!important}
  body.gift-page>.gift-stage .gift-bottom span:last-child{display:none!important}
 }
+
+/* Final opening-page image clarity refinement: keep the same portrait and gift layout */
+body.gift-page>.gift-stage{
+ isolation:isolate!important;
+ background:#783149!important;
+}
+body.gift-page>.gift-stage::before{
+ content:""!important;position:absolute!important;inset:0!important;z-index:0!important;
+ background-image:url("assets/photos/sandu-portrait.jpeg")!important;
+ background-size:cover!important;background-position:center 30%!important;background-repeat:no-repeat!important;
+ filter:brightness(1.16) contrast(1.13) saturate(1.1)!important;
+ transform:scale(1.01)!important;pointer-events:none!important;
+}
+body.gift-page>.gift-stage::after{
+ content:""!important;position:absolute!important;inset:0!important;z-index:1!important;
+ background:linear-gradient(115deg,rgba(105,39,65,.57),rgba(126,52,78,.49))!important;
+ pointer-events:none!important;
+}
+body.gift-page>.gift-stage .gift-intro,
+body.gift-page>.gift-stage .big-gift,
+body.gift-page>.gift-stage .gift-bottom{position:relative!important;z-index:2!important}
+body.gift-page>.gift-stage .gift-bottom{position:absolute!important;z-index:3!important}
+@media(max-width:760px){
+ body.gift-page>.gift-stage::before{background-position:center 29%!important}
+}
