@@ -43,3 +43,7 @@ body{background-color:var(--bg);color:var(--ink)}.gift-page{background:radial-gr
 .signature{color:#8f3e59}
 .wish-tile:hover,.family-photo:hover{transform:translateY(-4px)}
 @media(max-width:760px){.start-background{background-position:60% center}.gift-stage{background:linear-gradient(180deg,rgba(255,240,244,.28),rgba(255,240,244,.16))}.photo-bg-page::before{background-position:center center;opacity:.4}.photo-bg-page::after{background:rgba(255,242,245,.57)}.anger-note{padding:20px 18px}.love-visual{min-height:260px}}
+
+.wish-tile::before{z-index:0;background:linear-gradient(90deg,rgba(255,247,249,.94),rgba(255,247,249,.72))}
+.wish-tile>*{position:relative;z-index:1}
+.wish-tile span,.wish-tile b,.wish-tile i,.wish-tile p{color:#713d51}
