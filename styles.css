@@ -50,7 +50,8 @@ body{background-color:var(--bg);color:var(--ink)}.gift-page{background:radial-gr
 
 /* Editorial photo-cover opening inspired by the supplied reference */
 .gift-page{min-height:100vh;background:#f5e5e7;color:#fff8f7}
-.gift-page .start-background{position:fixed;inset:0;z-index:-2;background:linear-gradient(135deg,rgba(255,229,233,.22),rgba(80,24,47,.22)),url("assets/photos/background.jpg") center 42%/cover no-repeat;filter:brightness(1.08) saturate(1.12)}
+.gift-page .start-background{position:fixed;inset:0;z-index:0;background:linear-gradient(135deg,rgba(255,229,233,.22),rgba(80,24,47,.22)),url("assets/photos/background.jpg") center 42%/cover no-repeat;filter:brightness(1.08) saturate(1.12)}
+.gift-page .site-nav,.gift-page .gift-stage{position:relative;z-index:1}
 .gift-page .site-nav{border:0;color:#fff8f7;background:linear-gradient(180deg,rgba(57,20,38,.25),transparent)}
 .gift-page .brand,.gift-page .nav-note,.gift-page .date-chip{color:#fff8f7}
 .gift-page .date-chip{border-color:rgba(255,255,255,.45)}
