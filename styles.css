@@ -421,3 +421,23 @@ body.gift-page>.gift-stage .gift-bottom{position:absolute!important;z-index:3!im
 @media(max-width:760px){
  body.gift-page>.gift-stage::before{background-position:center 29%!important}
 }
+
+/* Birthday cake finale */
+.birthday-cake-section{display:flex;flex-direction:column;align-items:center;margin:26px auto 8px;position:relative;z-index:2}
+.cake-message{font:italic 17px var(--serif);color:#80535a;margin-bottom:12px}
+.birthday-cake{width:230px;height:170px;position:relative;display:flex;align-items:flex-end;justify-content:center;margin:0 auto 16px}
+.cake-body{position:absolute;bottom:15px;width:205px;height:88px;border-radius:13px 13px 22px 22px;background:linear-gradient(110deg,#e9b9b7,#f7d8d0 48%,#d99b9f);border:1px solid #c98d91;box-shadow:inset 0 9px 0 #fff0e8,0 12px 18px #80535a20;overflow:hidden}
+.cake-icing{position:absolute;top:0;left:0;right:0;height:22px;background:#fff0e8;border-radius:12px 12px 50% 50%}
+.cake-decoration{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:#a85f75;font-size:14px;letter-spacing:2px}
+.cake-top{position:absolute;z-index:1;bottom:91px;width:205px;height:25px;border-radius:50%;background:#fff0e8;border:1px solid #d8a4a2}
+.cake-plate{position:absolute;bottom:5px;width:230px;height:17px;border-radius:50%;background:linear-gradient(#fff8f4,#d9b7b2);border:1px solid #d5aaa6;box-shadow:0 7px 15px #80535a18}
+.cake-candles{position:absolute;z-index:3;bottom:111px;display:flex;gap:31px}
+.candle{width:12px;height:43px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff4ec 0 6px,#d78c9b 6px 9px);border:1px solid #c27c89;position:relative}
+.flame{position:absolute;left:1px;top:-19px;width:9px;height:16px;background:radial-gradient(ellipse at 50% 65%,#fff8c9 0 25%,#ffc66c 45%,#f28a5f 75%);border-radius:70% 30% 65% 35%;transform:rotate(2deg);filter:drop-shadow(0 0 7px #ffc56b);animation:candle-flicker .65s ease-in-out infinite alternate}
+@keyframes candle-flicker{from{transform:rotate(-7deg) scale(.94)}to{transform:rotate(7deg) scale(1.08)}}
+.birthday-cake.blown .flame{opacity:0;transform:translateY(-10px) scale(.2);transition:opacity .35s,transform .35s}
+.birthday-cake.blown .candle:after{content:"";position:absolute;top:-18px;left:0;width:24px;height:20px;border-radius:50%;background:#fff;opacity:.55;filter:blur(7px);transform:translateX(-6px);animation:smoke-away 1.2s ease-out forwards}
+@keyframes smoke-away{to{opacity:0;transform:translate(-15px,-25px) scale(1.8)}}
+.cake-hint{font-size:10px;color:#9b8584;margin:10px 0 0}
+.finale-celebrate{margin-top:12px}
+@media(max-width:600px){.birthday-cake{transform:scale(.9);margin-top:-4px;margin-bottom:5px}.cake-message{font-size:15px}.birthday-cake-section{margin-top:18px}}
