@@ -233,3 +233,55 @@ body.reference-opening{background:#f8e8e9}
  .gift-page .gift-bottom{left:18px!important;right:18px!important;bottom:15px!important;justify-content:center!important;font-size:6px!important}
  .gift-page .gift-bottom span:last-child{display:none!important}
 }
+
+/* Exact requested opening: same gift layout, only correct photo + burgundy treatment */
+html:has(body.gift-page),body.gift-page{background:#f8e8e9!important}
+body.gift-page .start-background{
+ position:fixed!important;inset:0!important;z-index:0!important;
+ background:radial-gradient(ellipse at 50% 40%,#fff5f3 0%,#f7e4e8 75%)!important;
+ filter:none!important;
+}
+body.gift-page .site-nav{position:relative!important;z-index:3!important;background:rgba(255,242,244,.88)!important}
+body.gift-page .gift-stage{
+ position:relative!important;z-index:2!important;
+ width:min(92vw,1180px)!important;
+ min-height:calc(100svh - 120px)!important;
+ margin:22px auto 28px!important;
+ padding:clamp(34px,6vw,82px)!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1.08fr) minmax(250px,.92fr)!important;
+ align-items:center!important;
+ gap:25px!important;
+ overflow:hidden!important;
+ background-image:linear-gradient(115deg,rgba(91,28,53,.86),rgba(111,39,65,.79)),url("assets/photos/sandu-portrait.jpeg")!important;
+ background-size:cover!important;
+ background-position:center 34%!important;
+ background-repeat:no-repeat!important;
+ border:1px solid rgba(255,255,255,.35)!important;
+ box-shadow:0 14px 38px rgba(89,43,57,.12)!important;
+}
+body.gift-page .gift-intro h1{color:#fff8f7!important}
+body.gift-page .gift-intro h1 em{color:#f4b1c2!important}
+body.gift-page .gift-intro .eyebrow,
+body.gift-page .gift-intro p,
+body.gift-page .micro-note,
+body.gift-page .gift-click,
+body.gift-page .gift-spark,
+body.gift-page .gift-bottom{color:#fff3f5!important}
+body.gift-page .big-gift{position:relative!important;z-index:2!important}
+body.gift-page .gift-reference-art{filter:drop-shadow(0 18px 18px rgba(49,16,31,.24))!important}
+@media(max-width:760px){
+ body.gift-page .gift-stage{
+  width:calc(100vw - 22px)!important;min-height:calc(100svh - 94px)!important;
+  margin:12px auto 18px!important;padding:30px 20px 62px!important;
+  display:grid!important;grid-template-columns:1fr!important;grid-template-rows:auto auto!important;
+  gap:4px!important;text-align:center!important;background-position:center 32%!important;
+ }
+ body.gift-page .gift-intro h1{font-size:clamp(48px,12vw,68px)!important;line-height:1.04!important}
+ body.gift-page .gift-intro p br{display:none!important}
+ body.gift-page .gift-intro p{max-width:390px;margin:0 auto!important}
+ body.gift-page .big-gift{width:100%!important;min-height:220px!important}
+ body.gift-page .gift-reference-art{width:min(68vw,260px)!important;max-height:235px!important}
+ body.gift-page .gift-bottom{left:18px!important;right:18px!important;bottom:14px!important;justify-content:center!important;font-size:6px!important}
+ body.gift-page .gift-bottom span:last-child{display:none!important}
+}
